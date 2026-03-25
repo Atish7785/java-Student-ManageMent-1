@@ -1,0 +1,137 @@
+<web-app>
+
+
+<context-param>
+<param-name>driver</param-name>
+<param-value>oracle.jdbc.driver.OracleDriver</param-value>
+</context-param>
+
+<context-param>
+<param-name>url</param-name>
+<param-value>jdbc:oracle:thin:@localhost:1521:xe</param-value>
+</context-param>
+
+<context-param>
+<param-name>user</param-name>
+<param-value>system</param-value>
+</context-param>
+
+<context-param>
+<param-name>pass</param-name>
+<param-value>admin123</param-value>
+</context-param>
+
+
+<servlet>
+<servlet-name>SaveStudent</servlet-name>
+<servlet-class>SaveStudent</servlet-class>
+<init-param>
+<param-name>query</param-name>
+<param-value>insert into student values(?,?,?,?,?,?,?,?)</param-value>
+</init-param>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>SaveStudent</servlet-name>
+<url-pattern>/saveStudent</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+<servlet-name>SearchPercentage</servlet-name>
+<servlet-class>SearchPercentage</servlet-class>
+<init-param>
+<param-name>query</param-name>
+<param-value>select * from student</param-value>
+</init-param>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>SearchPercentage</servlet-name>
+<url-pattern>/SearchPercentage</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+<servlet-name>SearchAverage</servlet-name>
+<servlet-class>SearchAverage</servlet-class>
+<init-param>
+<param-name>query</param-name>
+<param-value>select * from student</param-value>
+</init-param>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>SearchAverage</servlet-name>
+<url-pattern>/searchAverage</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+<servlet-name>DeleteStudent</servlet-name>
+<servlet-class>DeleteStudent</servlet-class>
+<init-param>
+<param-name>query</param-name>
+<param-value>delete from student where student_id=?</param-value>
+</init-param>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>DeleteStudent</servlet-name>
+<url-pattern>/deleteStudent</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+<servlet-name>UpdateStudent</servlet-name>
+<servlet-class>UpdateStudent</servlet-class>
+<init-param>
+<param-name>query</param-name>
+<param-value>update student set student_name=? where student_id=?</param-value>
+</init-param>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>UpdateStudent</servlet-name>
+<url-pattern>/updateStudent</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>TotalStudents</servlet-name>
+    <servlet-class>TotalStudents</servlet-class>
+
+    <init-param>
+        <param-name>query</param-name>
+        <param-value>select * from student</param-value>
+    </init-param>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>TotalStudents</servlet-name>
+    <url-pattern>/totalStudents</url-pattern>
+</servlet-mapping>
+
+<servlet>
+<servlet-name>SendRedirect</servlet-name>
+<servlet-class>SendRedirect</servlet-class>
+<init-param>
+<param-name>query</param-name>
+<param-value>SELECT * FROM users WHERE name=? AND password=?</param-value>
+</init-param>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>SendRedirect</servlet-name>
+<url-pattern>/SendRedirect</url-pattern>
+</servlet-mapping>
+
+<servlet>
+<servlet-name>ErrServlet</servlet-name>
+<servlet-class>ErrServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>ErrServlet</servlet-name>
+<url-pattern>/err</url-pattern>
+</servlet-mapping>
+
+</web-app>
